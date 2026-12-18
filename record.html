@@ -74,9 +74,10 @@ body.game #court .g button{min-height:52px;font-size:15px}
 .tag.x{border-color:#dc2626}
 .tc{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;font-size:13px;font-weight:700;border-radius:999px;vertical-align:middle}
 .tc::before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #888;background:#fff}.tc.b::before{background:#111}
+#t0 .row select,#t1 .row select{width:100%;min-width:0;padding:8px 2px}
 </style></head><body>
 <div class="row"><select id="games"></select><input id="date" type="datetime-local" aria-label="날짜와 시간"><input id="place" placeholder="장소" aria-label="장소" size="14"><button id="new">새 경기</button><select id="mode" aria-label="경기 방식"><option value="2">2팀 경기</option><option value="3m">3파전: 2팀씩 맞대결</option><option value="3q">3파전: 쿼터마다 교대</option></select><button id="delg">경기 삭제</button><button id="xl" class="on">엑셀 저장</button><button id="bk">백업 저장</button><label>백업 불러오기 <input type="file" id="load" accept=".json" style="max-width:200px"></label><small id="msg" role="status"></small></div>
-<details id="roster" open><summary><b>전체 참여 명단</b> (A·B를 눌러 이번 경기 팀 지정)</summary><div class="row"><input id="member" placeholder="이름 (쉼표로 여러 명)" aria-label="참여자 이름"><button id="addm">명단에 추가</button></div><div class="row" id="members"></div></details>
+<details id="roster" open><summary><b>전체 참여 명단</b> (A·B를 눌러 이번 경기 팀 지정)</summary><div class="row"><input id="member" placeholder="이름 (쉼표로 여러 명)" aria-label="참여자 이름"><select id="mpos" aria-label="포지션"><option value="">포지션</option><option value="G">가드</option><option value="F">포워드</option><option value="C">센터</option></select><button id="addm">명단에 추가</button></div><div class="row" id="members"></div></details>
 <div class="row" id="gmrow" style="justify-content:flex-end;margin:2px 0"><button id="gm">경기 시작</button></div>
 <div class="row" id="pairs" style="justify-content:center"></div>
 <div id="board"><div class="side"><input id="tn0" maxlength="12" placeholder="A팀 (팀명 입력)" aria-label="A팀 이름"><div id="sa" class="red"></div><small>파울</small><div id="fa" class="yel"></div></div>
@@ -106,8 +107,10 @@ try{S=JSON.parse(localStorage.getItem('sb'))}catch(e){}
 if(!S||!S.games){S={games:[],i:0};S.games=[mk()]}
 S.games.forEach(g=>{g.log=g.log.filter(e=>e.k!='an');g.date??=now();g.place??=''});
 S.members??=[...new Set(S.games.flatMap(g=>g.teams.flat()))];
+S.pos??={};
+const PL={G:'가드',F:'포워드',C:'센터'},pos=n=>{const p=S.pos&&S.pos[n];return p==='G'||p==='F'||p==='C'?p:''},rk=n=>{const p=pos(n);return p?'GFC'.indexOf(p):3};
 const gameNo=i=>S.games.slice(0,i+1).filter(g=>g.date.slice(0,10)==S.games[i].date.slice(0,10)).length;
-function addMembers(){$('member').value.split(',').map(n=>n.trim()).forEach(n=>{if(n&&!S.members.includes(n))S.members.push(n)});$('member').value='';draw();$('member').focus()}
+function addMembers(){$('member').value.split(',').map(n=>n.trim()).forEach(n=>{if(n&&!S.members.includes(n)){S.members.push(n);if($('mpos').value)S.pos[n]=$('mpos').value}});$('member').value='';draw();$('member').focus()}
 function assign(t,n){const at=G.teams.findIndex(x=>x.includes(n));if(at>=0){const k=key(at,n);if(G.log.some(e=>e.p===k))return say('기록이 있는 선수는 팀을 바꿀 수 없습니다');G.teams[at]=G.teams[at].filter(x=>x!==n);delete G.q[k];if(sel===k)sel=null}if(at!==t)G.teams[t].push(n);draw()}
 const save=()=>{try{localStorage.setItem('sb',JSON.stringify(S))}catch(e){}};
 const key=(t,n)=>t+':'+n;
@@ -131,10 +134,10 @@ function setMode(m){if(m=='2'){if(G.log.some(e=>e.p[0]=='2')){say('C팀 기록�
 function draw(){G=S.games[S.i];
  $('games').innerHTML=S.games.map((g,i)=>`<option value="${i}" ${i==S.i?'selected':''}>${esc(g.date.replace('T',' '))} · ${gameNo(i)}경기 ${esc(g.place)}</option>`).join('');
  $('date').value=G.date;$('place').value=G.place;
- $('members').innerHTML=S.members.map((n,i)=>`<span class="m">${esc(n)} ${G.teams.map((_,t)=>`<button data-m="${t},${i}" class="${G.teams[t].includes(n)?'on':''}">${'ABC'[t]}</button>`).join('')}<button data-x="${i}" aria-label="명단에서 삭제">✕</button></span>`).join('');
+ $('members').innerHTML=S.members.map((n,i)=>`<span class="m">${esc(n)} <button data-mp="${i}" aria-label="포지션 바꾸기">${PL[pos(n)]||'포지션'}</button> ${G.teams.map((_,t)=>`<button data-m="${t},${i}" class="${G.teams[t].includes(n)?'on':''}">${'ABC'[t]}</button>`).join('')}<button data-x="${i}" aria-label="명단에서 삭제">✕</button></span>`).join('');
  show();
  $('qs').innerHTML=[1,2,3,4].map(q=>`<button data-q="${q}" class="${q==Q?'on':''}">${q}쿼터</button>`).join('');
- const tm=G.teams.map((ns,t)=>`<h3>${esc(tn(t))} <button class="tc ${G.tc?.[t]||"wb"[t]||"w"}" data-tc="${t}" aria-label="팀 색 바꾸기">${(G.tc?.[t]||"wb"[t]||"w")=="b"?"블랙":"화이트"}</button> <small>✓ = ${Q}쿼터 출전</small></h3><div class="g">`+ns.map((n,i)=>[n,i]).sort((a,b)=>(G.q[key(t,b[0])]||[]).includes(Q)-(G.q[key(t,a[0])]||[]).includes(Q)).map(([n,i])=>{const in_=(G.q[key(t,n)]||[]).includes(Q);return`<span class="${in_?'in':''}"><button style="width:100%" data-p="${t},${i}" class="${sel===key(t,n)?'on':''}">${esc(n)}</button><button style="width:100%;padding:2px" data-in="${t},${i}">${in_?'✓ 출전':'벤치'}</button></span>`}).join('')+`</div><div class="row"><input id="in${t}" data-team="${t}" placeholder="${esc(tn(t))} 선수 이름" aria-label="${esc(tn(t))} 선수 이름" size="14"><button data-add="${t}">선수 추가</button></div>`);$('t0').innerHTML=tm[pair()[0]];$('t1').innerHTML=tm[pair()[1]]+'<div class="row"><button id="rm">선택한 선수 삭제</button></div>';
+ const tm=G.teams.map((ns,t)=>`<h3>${esc(tn(t))} <button class="tc ${G.tc?.[t]||"wb"[t]||"w"}" data-tc="${t}" aria-label="팀 색 바꾸기">${(G.tc?.[t]||"wb"[t]||"w")=="b"?"블랙":"화이트"}</button> <small>✓ = ${Q}쿼터 출전</small></h3><div class="g">`+ns.map((n,i)=>[n,i]).sort((a,b)=>(G.q[key(t,b[0])]||[]).includes(Q)-(G.q[key(t,a[0])]||[]).includes(Q)||rk(a[0])-rk(b[0])).map(([n,i])=>{const in_=(G.q[key(t,n)]||[]).includes(Q);return`<span class="${in_?'in':''}"><button style="width:100%" data-p="${t},${i}" class="${sel===key(t,n)?'on':''}">${esc(n)}${pos(n)?' <small>'+PL[pos(n)]+'</small>':''}</button><button style="width:100%;padding:2px" data-in="${t},${i}">${in_?'✓ 출전':'벤치'}</button></span>`}).join('')+`</div><div class="row"><input id="in${t}" data-team="${t}" placeholder="${esc(tn(t))} 선수 이름" aria-label="${esc(tn(t))} 선수 이름" size="14"><select id="ps${t}" aria-label="포지션"><option value="">포지션</option><option value="G">가드</option><option value="F">포워드</option><option value="C">센터</option></select><button data-add="${t}">선수 추가</button></div>`);$('t0').innerHTML=tm[pair()[0]];$('t1').innerHTML=tm[pair()[1]]+'<div class="row"><button id="rm">선택한 선수 삭제</button></div>';
  [0,1].forEach(t=>{const g=$('t'+t).querySelector('.g'),off=g.querySelectorAll(':scope>span:not(.in)');if(g.querySelectorAll(':scope>span.in').length>=5&&off.length){const x=document.createElement('details');x.innerHTML=`<summary>벤치 ${off.length}명 (교체할 때 열기)</summary><div class="g"></div>`;x.lastChild.append(...off);g.after(x)}});
  $('sel').textContent=sel?sel.slice(2)+' 선수 기록':'먼저 선수를 선택하세요';
  const btn=(a,label)=>`<button data-a="${a[0]}">${label} <small>${a[3]}</small></button>`;
@@ -148,14 +151,14 @@ function add(k){if(!sel){$('sel').textContent='⚠ 선수를 먼저 선택하세
  const q=G.q[sel]||(G.q[sel]=[]);if(!q.includes(Q))q.push(Q);draw();toast(sel.slice(2)+' · '+A.find(a=>a[0]==k)[1])}
 const undo=()=>{G.log.pop();draw()};
 const say=m=>{$('sel').textContent='⚠ '+m};
-function addPlayer(t){const n=$('in'+t).value.trim();if(!n)return say('선수 이름을 입력하세요');if(G.teams[t].includes(n))return say('이미 있는 선수입니다');G.teams[t].push(n);if(!S.members.includes(n))S.members.push(n);sel=key(t,n);draw();$('in'+t).focus()}
+function addPlayer(t){const n=$('in'+t).value.trim();if(!n)return say('선수 이름을 입력하세요');if(G.teams[t].includes(n))return say('이미 있는 선수입니다');G.teams[t].push(n);if(!S.members.includes(n))S.members.push(n);if($('ps'+t).value)S.pos[n]=$('ps'+t).value;sel=key(t,n);draw();$('in'+t).focus()}
 function removePlayer(){if(!sel)return say('삭제할 선수를 먼저 선택하세요');if(G.log.some(e=>e.p===sel))return say('기록이 있는 선수는 기록을 먼저 삭제해 주세요');const t=+sel[0],n=sel.slice(2);G.teams[t]=G.teams[t].filter(x=>x!==n);delete G.q[sel];sel=null;draw()}
 document.body.onkeyup=e=>{const t=e.target.dataset.team;if(e.target.id=='member'&&e.key=='Enter')addMembers();if(t!=null&&e.key=='Enter')addPlayer(+t)};
 document.body.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,who=s=>{const[t,i]=s.split(',');return key(+t,G.teams[t][i])};
  if(d.q){Q=+d.q;draw()}else if(d.p){sel=who(d.p);draw()}
  else if(d.in){const k=who(d.in),q=G.q[k]||(G.q[k]=[]),i=q.indexOf(Q);i<0?q.push(Q):q.splice(i,1);draw()}
  else if(d.tc){const t=+d.tc,c=G.tc?.[t]||'wb'[t]||'w',n=c=='b'?'w':'b';G.tc=[G.tc?.[0]||'w',G.tc?.[1]||'b',G.tc?.[2]||'w'];G.tc[t]=n;if(!three())G.tc[1-t]=n=='b'?'w':'b';draw()}else if(d.add)addPlayer(+d.add);
- else if(d.m){const[t,i]=d.m.split(',');assign(+t,S.members[i])}else if(d.x){S.members.splice(+d.x,1);draw()}else if(b.id=='addm')addMembers();
+ else if(d.mp){const n=S.members[+d.mp],o=['','G','F','C'],nx=o[(o.indexOf(pos(n))+1)%4];if(nx)S.pos[n]=nx;else delete S.pos[n];draw()}else if(d.m){const[t,i]=d.m.split(',');assign(+t,S.members[i])}else if(d.x){S.members.splice(+d.x,1);draw()}else if(b.id=='addm')addMembers();
  else if(b.id=='rm')removePlayer();
  else if(d.a)add(d.a);else if(d.del){G.log.splice(+d.del,1);draw()}
  else if(b.id=='undo')undo();
@@ -203,14 +206,14 @@ $('mode').onchange=e=>setMode(e.target.value);
 $('gm').onclick=()=>{const on=document.body.classList.toggle('game');$('gm').textContent=on?'설정으로 돌아가기':'경기 시작';scrollTo(0,0)};
 let all=false,timer;
 const toast=m=>{clearTimeout(timer);$('toast').textContent=m;timer=setTimeout(()=>$('toast').textContent='',1500)};
-async function backup(){const data=new Blob([JSON.stringify({app:'스코어보드',members:S.members,games:S.games})],{type:'application/json'}),filename='스코어보드_백업_'+now().slice(0,10)+'.json';
+async function backup(){const data=new Blob([JSON.stringify({app:'스코어보드',members:S.members,pos:S.pos,games:S.games})],{type:'application/json'}),filename='스코어보드_백업_'+now().slice(0,10)+'.json';
  try{if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}}catch(e){toast('백업을 저장하지 못했습니다')}}
 async function restore(file){try{const d=JSON.parse(await file.text());
  const ok=d.app==='스코어보드'&&d.members.every(n=>typeof n=='string')&&d.games.every(g=>typeof g.date=='string'&&typeof g.place=='string'&&[2,3].includes(g.teams.length)&&Object.values(g.pairs||{}).every(p=>Array.isArray(p)&&p.length==2&&p.every(i=>i>=0&&i<g.teams.length&&Number.isInteger(i)))&&g.teams.flat().every(n=>typeof n=='string')&&Object.values(g.q).every(Array.isArray)&&g.log.every(e=>typeof e.p=='string'&&[1,2,3,4].includes(e.q)&&A.some(a=>a[0]==e.k)));
  if(!ok)throw 0;
  const add=d.games.filter(g=>!S.games.some(x=>x.date===g.date&&x.log.length>=g.log.length));
  add.forEach(g=>{const i=S.games.findIndex(x=>x.date===g.date);i<0?S.games.push(g):S.games[i]=g});
- S.members=[...new Set([...S.members,...d.members])];sel=null;draw();toast('불러오기 완료: 경기 '+add.length+'개')}catch(e){toast('이 기록기의 백업 파일이 아닙니다')}}
+ S.members=[...new Set([...S.members,...d.members])];S.pos={...Object.fromEntries(Object.entries(d.pos||{}).filter(([k,v])=>['G','F','C'].includes(v))),...S.pos};sel=null;draw();toast('불러오기 완료: 경기 '+add.length+'개')}catch(e){toast('이 기록기의 백업 파일이 아닙니다')}}
 $('load').onchange=e=>{const f=e.target.files[0];if(f)restore(f);e.target.value=''};
 draw();
 </script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
