@@ -75,6 +75,16 @@ body.game #court .g button{min-height:52px;font-size:15px}
 .tc{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;font-size:13px;font-weight:700;border-radius:999px;vertical-align:middle}
 .tc::before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #888;background:#fff}.tc.b::before{background:#111}
 #t0 .row select,#t1 .row select{width:100%;min-width:0;padding:8px 2px}
+@media(max-width:600px){
+#board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px}
+#board>.mid{grid-column:1/-1;order:3}#board.swap>:first-child{order:2}#board.swap>:last-child{order:1}#board.swap>.mid{order:3}
+body.game #board svg,body #board svg{height:44px}body.game #fa svg,body.game #fb svg,body #fa svg,body #fb svg{height:24px}
+#board input{font-size:13px}#qtab table{width:100%;font-size:14px}
+#court{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#court>#panel{grid-column:1/-1;order:9}
+#t0 h3 small,#t1 h3 small{display:block;font-size:11px}
+body.game #court .g button{min-height:46px}
+}
 </style></head><body>
 <div class="row"><select id="games"></select><input id="date" type="datetime-local" aria-label="날짜와 시간"><input id="place" placeholder="장소" aria-label="장소" size="14"><button id="new">새 경기</button><select id="mode" aria-label="경기 방식"><option value="2">2팀 경기</option><option value="3m">3파전: 2팀씩 맞대결</option><option value="3q">3파전: 쿼터마다 교대</option></select><button id="delg">경기 삭제</button><button id="xl" class="on">엑셀 저장</button><button id="bk">백업 저장</button><label>백업 불러오기 <input type="file" id="load" accept=".json" style="max-width:200px"></label><small id="msg" role="status"></small></div>
 <details id="roster" open><summary><b>전체 참여 명단</b> (A·B를 눌러 이번 경기 팀 지정)</summary><div class="row"><input id="member" placeholder="이름 (쉼표로 여러 명)" aria-label="참여자 이름"><select id="mpos" aria-label="포지션"><option value="">포지션</option><option value="G">가드</option><option value="F">포워드</option><option value="C">센터</option></select><button id="addm">명단에 추가</button></div><div class="row" id="members"></div></details>
