@@ -85,10 +85,27 @@ body.game #board svg,body #board svg{height:44px}body.game #fa svg,body.game #fb
 #t0 h3 small,#t1 h3 small{display:block;font-size:11px}
 body.game #court .g button{min-height:46px}
 }
+#top{align-items:center}#top select{flex:1;min-width:0}
+#menu{border:1px solid var(--l);border-radius:12px;padding:10px;margin:6px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#menu[hidden]{display:none}#menu .wide{grid-column:1/-1}#menu button,.btn{padding:11px 6px}
+.btn{display:block;text-align:center;border:1px solid var(--l);border-radius:8px;background:var(--c);cursor:pointer}
+#menu .lab{display:block;font-size:12px;opacity:.7;margin-bottom:3px}
+#gmrow{justify-content:stretch}#gm{width:100%;padding:16px;font-size:18px;font-weight:800;background:var(--a);color:#fff;border-color:var(--a)}
+body.game #gmrow{justify-content:flex-end}body.game #gm{width:auto;padding:6px 14px;font-size:14px;font-weight:400;background:var(--c);color:var(--t);border-color:var(--l)}
+#delg{color:#b91c1c}
+body.game #menu{display:none}
 </style></head><body>
-<div class="row"><select id="games"></select><input id="date" type="datetime-local" aria-label="날짜와 시간"><input id="place" placeholder="장소" aria-label="장소" size="14"><button id="new">새 경기</button><select id="mode" aria-label="경기 방식"><option value="2">2팀 경기</option><option value="3m">3파전: 2팀씩 맞대결</option><option value="3q">3파전: 쿼터마다 교대</option></select><button id="delg">경기 삭제</button><button id="xl" class="on">엑셀 저장</button><button id="bk">백업 저장</button><label>백업 불러오기 <input type="file" id="load" accept=".json" style="max-width:200px"></label><small id="msg" role="status"></small></div>
-<details id="roster" open><summary><b>전체 참여 명단</b> (A·B를 눌러 이번 경기 팀 지정)</summary><div class="row"><input id="member" placeholder="이름 (쉼표로 여러 명)" aria-label="참여자 이름"><select id="mpos" aria-label="포지션"><option value="">포지션</option><option value="G">가드</option><option value="F">포워드</option><option value="C">센터</option></select><button id="addm">명단에 추가</button></div><div class="row" id="members"></div></details>
-<div class="row" id="gmrow" style="justify-content:flex-end;margin:2px 0"><button id="gm">경기 시작</button></div>
+<div class="row" id="top"><select id="games" aria-label="경기 선택"></select><button id="new">＋ 새 경기</button><button id="more" aria-expanded="false">⋯ 더보기</button><small id="msg" role="status"></small></div>
+<div id="menu" hidden>
+<button id="cp" class="on wide">📋 결과 복사 (스프레드시트용)</button>
+<label class="wide"><span class="lab">날짜·시간</span><input id="date" type="datetime-local" style="width:100%"></label>
+<label class="wide"><span class="lab">경기 방식</span><select id="mode" style="width:100%" aria-label="경기 방식"><option value="2">2팀 경기</option><option value="3m">3파전: 2팀씩 맞대결</option><option value="3q">3파전: 쿼터마다 교대</option></select></label>
+<button id="xl">엑셀로 저장</button><button id="bk">백업 저장</button>
+<label class="btn" for="load">백업 불러오기</label><input type="file" id="load" accept=".json,application/json" style="display:none">
+<button id="delg">경기 삭제</button>
+</div>
+<details id="roster"><summary><b>전체 참여 명단</b> <span id="rcnt"></span></summary><small>이름 옆의 A·B를 눌러 이번 경기 팀을 정합니다</small><div class="row"><input id="member" placeholder="이름 (쉼표로 여러 명)" aria-label="참여자 이름"><select id="mpos" aria-label="포지션"><option value="">포지션</option><option value="G">가드</option><option value="F">포워드</option><option value="C">센터</option></select><button id="addm">명단에 추가</button></div><div class="row" id="members"></div></details>
+<div class="row" id="gmrow"><button id="gm">경기 시작</button></div>
 <div class="row" id="pairs" style="justify-content:center"></div>
 <div id="board"><div class="side"><input id="tn0" maxlength="12" placeholder="A팀 (팀명 입력)" aria-label="A팀 이름"><div id="sa" class="red"></div><small>파울</small><div id="fa" class="yel"></div></div>
 <div class="mid"><b id="qn"></b><div id="qtab"></div><div class="bs"><button data-c="flip">⇄ 코트 교체</button></div></div>
@@ -112,7 +129,7 @@ const H='이름,출전(Q),출전(T),2(성),2(시),2(%),3(성),3(시),3(%),자(�
 const R=[[],[]];
 let S,G,sel=null,Q=1;
 const now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
-const mk=teams=>({date:now(),place:G?G.place:'',teams:teams||R,q:{},log:[],tn:[...(G?.tn||['',''])],tc:G?.tc?[...G.tc]:undefined,mode:G?.mode,pairs:{...G?.pairs}});
+const mk=teams=>({date:now(),place:'',teams:teams||R,q:{},log:[],tn:[...(G?.tn||['',''])],tc:G?.tc?[...G.tc]:undefined,mode:G?.mode,pairs:{...G?.pairs}});
 try{S=JSON.parse(localStorage.getItem('sb-lite'))}catch(e){}
 if(!S||!S.games){S={games:[],i:0};S.games=[mk()]}
 S.games.forEach(g=>{g.log=g.log.filter(e=>e.k!='an');g.date??=now();g.place??=''});
@@ -141,8 +158,8 @@ const pair=()=>three()&&G.pairs?.[G.mode=='3q'?Q:0]||[0,1];
 function setPair(i){const p=PR[i];if(G.log.some(e=>(G.mode!='3q'||e.q==Q)&&!p.includes(+e.p[0])))return say('빠지는 팀의 기록이 있어 바꿀 수 없습니다');(G.pairs??={})[G.mode=='3q'?Q:0]=p;sel=null;draw()}
 function setMode(m){if(m=='2'){if(G.log.some(e=>e.p[0]=='2')){say('C팀 기록이 있어 2팀 경기로 바꿀 수 없습니다');return draw()}G.teams.length=2;G.pairs={}}else{if(!G.teams[2])G.teams[2]=[];if(m=='3m'&&G.mode=='3q'){if(G.log.length){say('기록이 있는 경기는 3파전 방식을 바꿀 수 없습니다');return draw()}G.pairs={}}}G.mode=m;sel=null;draw()}
 function draw(){G=S.games[S.i];
- $('games').innerHTML=S.games.map((g,i)=>`<option value="${i}" ${i==S.i?'selected':''}>${esc(g.date.replace('T',' '))} · ${gameNo(i)}경기 ${esc(g.place)}</option>`).join('');
- $('date').value=G.date;$('place').value=G.place;
+ $('games').innerHTML=S.games.map((g,i)=>`<option value="${i}" ${i==S.i?'selected':''}>${esc(g.date.replace('T',' '))} · ${gameNo(i)}경기</option>`).join('');
+ $('date').value=G.date;$('rcnt').textContent='('+S.members.length+'명)';
  $('members').innerHTML=S.members.map((n,i)=>`<span class="m">${esc(n)} <button data-mp="${i}" aria-label="포지션 바꾸기">${PL[pos(n)]||'포지션'}</button> ${G.teams.map((_,t)=>`<button data-m="${t},${i}" class="${G.teams[t].includes(n)?'on':''}">${'ABC'[t]}</button>`).join('')}<button data-x="${i}" aria-label="명단에서 삭제">✕</button></span>`).join('');
  show();
  $('qs').innerHTML=[1,2,3,4].map(q=>`<button data-q="${q}" class="${q==Q?'on':''}">${q}쿼터</button>`).join('');
@@ -177,7 +194,6 @@ document.body.onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
  else if(b.id=='delg')delGame();
  else if(b.id=='xl')excel();b.blur()};
 $('games').onchange=e=>{S.i=+e.target.value;sel=null;draw()};
-['date','place'].forEach(f=>$(f).onchange=e=>{if(f=='date'&&!three()&&onDay(e.target.value,G)>=2){warn();return draw()}G[f]=e.target.value;draw()});
 addEventListener('keydown',e=>{if(e.target.matches('input,select')||e.ctrlKey||e.metaKey)return;const a=A.find(a=>a[2]==e.code);
  if(a){if(!e.repeat)add(a[0])}else if(e.code=='KeyZ')undo();
  else return;e.preventDefault()},true);
@@ -188,9 +204,9 @@ function sheet(g){const rows=[],f=[];
    const F=(c,x,val,z)=>f.push([c+r,{f:x,t:typeof val=='number'?'n':'s',v:val,z}]);
    F('H',`IF(G${r}=0,"",F${r}/G${r})`,v[5],'0%');F('K',`IF(J${r}=0,"",I${r}/J${r})`,v[8],'0%');F('N',`IF(M${r}=0,"",L${r}/M${r})`,v[11],'0%');F('P',`F${r}*2+I${r}*3+L${r}`,v[13])});
   const e=rows.length,r=e+1;rows.push([]);['E','P'].forEach(c=>ns.length&&f.push([c+r,{t:'n',f:`SUM(${c}${s}:${c}${e})`,v:ns.reduce((a,n)=>a+stat(g,t,n)[c=='E'?2:13],0)}]))});
- const ws=XLSX.utils.aoa_to_sheet(rows);f.forEach(([a,c])=>{if(!c.z)delete c.z;ws[a]=c});ws['!cols']=[{wch:2},{wch:4},{wch:14},{wch:10}];return ws}
+ LAST={rows,f};const ws=XLSX.utils.aoa_to_sheet(rows);f.forEach(([a,c])=>{if(!c.z)delete c.z;ws[a]=c});const rg=XLSX.utils.decode_range(ws['!ref']);f.forEach(([a])=>{const p=XLSX.utils.decode_cell(a);rg.e.r=Math.max(rg.e.r,p.r);rg.e.c=Math.max(rg.e.c,p.c)});ws['!ref']=XLSX.utils.encode_range(rg);ws['!cols']=[{wch:2},{wch:4},{wch:14},{wch:10}];return ws}
 async function excel(){const wb=XLSX.utils.book_new(),used=new Set();
- S.games.forEach((g,i)=>{g.name=g.date.slice(5,10).replace('-','')+'_'+gameNo(i);g.title=`${gameNo(i)}경기 ${g.teams.map((_,t)=>g.tn?.[t]||'ABC'[t]).join(' vs ')} · ${g.date.replace('T',' ')} · ${g.place}`;let n=g.name.replace(/[\\\/?*\[\]:]/g,'').slice(0,28)||'경기';if(used.has(n))n+='_'+i;used.add(n);XLSX.utils.book_append_sheet(wb,sheet(g),n)});
+ S.games.forEach((g,i)=>{prep(g,i);let n=g.name.replace(/[\\\/?*\[\]:]/g,'').slice(0,28)||'경기';if(used.has(n))n+='_'+i;used.add(n);XLSX.utils.book_append_sheet(wb,sheet(g),n)});
  const data=new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})]),filename='스코어보드_간소화.xlsx';
  try{if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}}catch(e){$('sel').textContent='⚠ 저장하지 못했습니다. 다시 시도해 주세요.'}}
 const SEG=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgedc','abc','abcdefg','abcdfg'];
@@ -209,6 +225,19 @@ $('board').addEventListener('click',e=>{if(e.target.closest('[data-c]')){G.flip=
 [0,1].forEach(t=>$('tn'+t).onchange=e=>{(G.tn??=['','',''])[pair()[t]]=e.target.value.trim();draw()});
 $('mode').onchange=e=>setMode(e.target.value);
 $('gm').onclick=()=>{const on=document.body.classList.toggle('game');$('gm').textContent=on?'설정으로 돌아가기':'경기 시작';scrollTo(0,0)};
+const prep=(g,i)=>{g.name=g.date.slice(5,10).replace('-','')+'_'+gameNo(i);g.title=`${gameNo(i)}경기 ${g.teams.map((_,t)=>g.tn?.[t]||'ABC'[t]).join(' vs ')} · ${g.date.replace('T',' ')}`};
+let LAST;
+function tsv(g,i){prep(g,i);sheet(g);const M=LAST.rows.map(r=>Array.from(r,v=>v==null?'':String(v)));
+ LAST.f.forEach(([a,c])=>{const p=XLSX.utils.decode_cell(a);while(M.length<=p.r)M.push([]);while(M[p.r].length<=p.c)M[p.r].push('');M[p.r][p.c]='='+c.f});
+ const q=v=>/["\t\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+ return M.map(r=>Array.from(r,v=>q(v??'')).join('\t')).join('\n')}
+async function copyResult(){const text=tsv(G,S.i);
+ try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+ $('menu').hidden=true;$('more').setAttribute('aria-expanded','false');toast('복사했습니다. 스프레드시트의 A1 셀에 붙여넣으세요')}
+$('more').onclick=()=>{const m=$('menu');m.hidden=!m.hidden;$('more').setAttribute('aria-expanded',String(!m.hidden))};
+$('cp').onclick=copyResult;
+$('date').onchange=e=>{if(!three()&&onDay(e.target.value,G)>=2){warn();return draw()}G.date=e.target.value;draw()};
+$('roster').open=!S.members.length;
 let all=false,timer;
 const toast=m=>{clearTimeout(timer);$('toast').textContent=m;timer=setTimeout(()=>$('toast').textContent='',1500)};
 async function backup(){const data=new Blob([JSON.stringify({app:'간소화기록',members:S.members,pos:S.pos,games:S.games})],{type:'application/json'}),filename='간소화_백업_'+now().slice(0,10)+'.json';
