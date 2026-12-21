@@ -2,8 +2,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="농구기록"><meta name="theme-color" content="#111111">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{--bg:#f6f5f2;--card:#ffffff;--t:#1c1b19;--sub:#5f5b54;--line:#d8d5ce;--a:#d35400}
-@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#23211e;--t:#f1ede6;--sub:#b3ada2;--line:#403c36;--a:#ff8a3d}}
+:root{color-scheme:dark;--bg:#090d16;--card:#0f1624;--t:#e8eef9;--sub:#8fa0b8;--line:#26354d;--a:#0ea5ff}
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--t)}
 body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 system-ui,-apple-system,sans-serif;min-height:100vh;min-height:100dvh;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center}
@@ -11,8 +10,9 @@ main{width:100%;max-width:520px}
 header{text-align:center;margin-bottom:22px}
 .logo{font-size:44px;line-height:1}h1{margin:8px 0 4px;font-size:26px}header p{margin:0;color:var(--sub);font-size:14px}
 .list{display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;gap:14px}
-a.card{display:flex;align-items:center;gap:16px;min-height:132px;padding:18px;background:var(--card);color:var(--t);border:3px solid var(--a);border-radius:16px;text-decoration:none}
-.ic{flex:none;width:56px;height:56px;border-radius:14px;background:var(--a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+a.card{display:flex;align-items:center;gap:16px;min-height:132px;padding:18px;background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:20px;text-decoration:none}
+a.card:hover,a.card:active{border-color:var(--a);box-shadow:0 0 22px rgba(14,165,255,.25)}
+.ic{flex:none;box-shadow:0 0 18px rgba(14,165,255,.4);width:56px;height:56px;border-radius:14px;background:var(--a);color:#04111f;display:flex;align-items:center;justify-content:center;font-size:28px}
 .tx{min-width:0}.tx b{display:block;font-size:20px;margin-bottom:4px}.tx span{display:block;font-size:14px;color:var(--t)}.tx small{word-break:keep-all;display:block;margin-top:6px;font-size:12.5px;color:var(--sub)}
 </style></head><body>
 <main><header><div class="logo">🏀</div><h1>농구 기록기</h1><p>사용할 화면을 선택하세요</p></header>

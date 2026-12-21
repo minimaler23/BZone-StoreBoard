@@ -94,24 +94,85 @@ body.game #court .g button{min-height:46px}
 body.game #gmrow{justify-content:flex-end}body.game #gm{width:auto;padding:6px 14px;font-size:14px;font-weight:400;background:var(--c);color:var(--t);border-color:var(--l)}
 #delg{color:#b91c1c}
 body.game #menu{display:none}
+#qs{justify-content:center}
+#members{display:grid;gap:6px;width:100%}
+.m{display:flex;align-items:center;gap:6px;width:100%;padding:4px 6px}
+.m .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.m .pg{display:flex;gap:3px}.m .pg+.pg{padding-left:8px;border-left:2px solid var(--l)}
+.m button{margin:0;padding:6px 9px;font-size:13px}
+.m .pg:nth-of-type(1) .on{background:#2563eb;border-color:#2563eb;color:#fff}
+/* 다크 네이비 테마 */
+:root:root:root{color-scheme:dark;--bg:#090d16;--c:#0f1624;--t:#e8eef9;--l:#26354d;--a:#0ea5ff}
+html,body{background:#090d16;color:#e8eef9}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+button,input,select{border-radius:12px;background:#0f1624;color:#e8eef9;border:1px solid #26354d}
+#top button,#qs button,.tc,#more{border-radius:999px}
+.on{background:#0ea5ff;border-color:#0ea5ff;color:#04111f;font-weight:700;box-shadow:0 0 16px rgba(14,165,255,.35)}
+#qs button{padding:9px 18px}
+#panel,#menu{background:#0f1624;border:1px solid #26354d;border-radius:18px}
+.box{background:#0b111d;border-color:#1d2a40;border-radius:14px}
+#t0,#t1{background:#0f1624;border:1px solid #1d2a40;border-radius:18px;padding:8px}
+#t0 h3,#t1 h3{color:#e8eef9}
+body #t0 .g .in button[data-p],body #t1 .g .in button[data-p]{border:2px solid #0ea5ff;background:rgba(14,165,255,.10);color:#e8eef9}
+body #t0 .g span:not(.in) button[data-p],body #t1 .g span:not(.in) button[data-p]{border:1px solid #26354d;background:#0f1624;color:#e8eef9}
+body #t0 .g button[data-in],body #t1 .g button[data-in]{border:1px solid #26354d;background:transparent;color:#8fa0b8}
+body #t0 .g .in button[data-in],body #t1 .g .in button[data-in]{color:#0ea5ff;border-color:rgba(14,165,255,.45)}
+body #t0 .g button.on,body #t1 .g button.on{background:#0ea5ff!important;color:#04111f!important;border:2px solid #0ea5ff!important;box-shadow:0 0 16px rgba(14,165,255,.45)}
+#board{background:linear-gradient(135deg,#0d1730,#0a0f1d);border:1px solid #1d2a40;border-radius:18px}
+#board button{background:#0ea5ff;border-color:#0ea5ff;color:#04111f;font-weight:700}
+#board input{border-radius:10px;color:#e8eef9}
+#qtab th,#qtab td{border-color:#26354d}#qtab .cur{background:#0ea5ff;color:#04111f}
+#gm{background:#0ea5ff;border-color:#0ea5ff;color:#04111f;border-radius:16px;box-shadow:0 0 22px rgba(14,165,255,.35)}
+#acts button[data-a$="m"]{background:rgba(34,197,94,.16)!important;color:var(--t)}
+#acts button[data-a$="x"]{background:rgba(239,68,68,.16)!important;color:var(--t)}
+#log h3{border-left:4px solid #ef4444;padding-left:8px;font-size:15px}
+.tc{background:#0b111d;border:1px solid #26354d}
+#toast{background:#0ea5ff;color:#04111f}
+#delg{color:#ff7b7b}
+.m .pg:nth-of-type(2) .on{background:#8b5cf6;border-color:#8b5cf6;color:#fff;box-shadow:none}
+.m .pg .on{box-shadow:none}
+/* 출전/벤치 토글을 이름 옆에 작게 */
+#t0 .g>span,#t1 .g>span{display:flex;gap:4px;align-items:stretch}
+#t0 .g button[data-p],#t1 .g button[data-p]{flex:1;min-width:0;width:auto!important}
+body #t0 .g button[data-in],body #t1 .g button[data-in]{flex:none;width:54px!important;min-height:0;padding:0 2px!important;font-size:12px;line-height:1.2;border-radius:10px}
+#statview{position:fixed;inset:0;background:var(--bg);color:var(--t);overflow:auto;padding:12px;z-index:30}#statview[hidden]{display:none}
+#notice div{border:1px solid var(--l);border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px;background:#0f1624}#notice:empty{display:none}
+body.game #notice{display:none}
+#rot{margin:6px 0}#rot summary{cursor:pointer;padding:6px 2px}.rt{border:1px solid var(--l);border-radius:12px;padding:8px;margin:6px 0}
+.rr{display:flex;align-items:center;gap:6px;margin:4px 0}.rr .nm{flex:1;min-width:0;overflow-wrap:anywhere}.rr button{padding:6px 11px}.rr.dim{opacity:.6}
+i.no{font-style:normal;display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:#26354d;color:#cfe3ff;font-size:11px;font-weight:700;text-align:center;margin-right:6px;padding:0 3px}
+body #t0 .g button[data-p],body #t1 .g button[data-p]{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.25;padding:4px 2px}
+.ps{font-size:11px;opacity:.85}.ps .f4{color:#fbbf24;font-weight:700}.ps .f5{color:#ff6b6b;font-weight:700}
+button.on i.no{background:rgba(4,17,31,.25);color:#04111f}
+.bn{display:block;font-size:11px;min-height:14px}.b4{color:#fbbf24}.b5{color:#ff6b6b;font-weight:700}
+.nsel{width:76px;flex:none;padding:6px 4px}
+.nmb{flex:1;min-width:0;text-align:left;background:transparent;border:0;font-weight:600;padding:6px 2px;color:inherit}.nmb small{opacity:.6}
+.m.ed .pg,.m.ed [data-x]{display:none}.m.ed input.nm{flex:1;min-width:0}
+.m button[data-mp].on{background:#8b5cf6!important;border-color:#8b5cf6!important;color:#fff!important;box-shadow:none!important}
+.m button[data-m].on{background:#0ea5ff!important;border-color:#0ea5ff!important;color:#04111f!important}
 </style></head><body>
 <div class="row" id="top"><select id="games" aria-label="경기 선택"></select><button id="new">＋ 새 경기</button><button id="more" aria-expanded="false">⋯ 더보기</button><small id="msg" role="status"></small></div>
 <div id="menu" hidden>
-<button id="cp" class="on wide">📋 결과 복사 (스프레드시트용)</button>
+<button id="cp" class="on wide">📋 이 경기 결과 복사 (스프레드시트용)</button>
+<button id="sum" class="wide">💬 결과 요약 복사 (단톡방용)</button>
+<button id="stat" class="wide">📊 누적 통계</button>
 <label class="wide"><span class="lab">날짜·시간</span><input id="date" type="datetime-local" style="width:100%"></label>
 <label class="wide"><span class="lab">경기 방식</span><select id="mode" style="width:100%" aria-label="경기 방식"><option value="2">2팀 경기</option><option value="3m">3파전: 2팀씩 맞대결</option><option value="3q">3파전: 쿼터마다 교대</option></select></label>
-<button id="xl">엑셀로 저장</button><button id="bk">백업 저장</button>
+<button id="xl">엑셀로 저장<br><small>모든 경기 · 시트별</small></button><button id="bk">백업 저장</button>
 <label class="btn" for="load">백업 불러오기</label><input type="file" id="load" accept=".json,application/json" style="display:none">
 <button id="delg">경기 삭제</button>
 </div>
+<div id="notice"></div>
 <details id="roster"><summary><b>전체 참여 명단</b> <span id="rcnt"></span></summary><small>이름 옆의 A·B를 눌러 이번 경기 팀을 정합니다</small><div class="row"><input id="member" placeholder="이름 (쉼표로 여러 명)" aria-label="참여자 이름"><select id="mpos" aria-label="포지션"><option value="">포지션</option><option value="G">가드</option><option value="F">포워드</option><option value="C">센터</option></select><button id="addm">명단에 추가</button></div><div class="row" id="members"></div></details>
 <div class="row" id="gmrow"><button id="gm">경기 시작</button></div>
 <div class="row" id="pairs" style="justify-content:center"></div>
-<div id="board"><div class="side"><input id="tn0" maxlength="12" placeholder="A팀 (팀명 입력)" aria-label="A팀 이름"><div id="sa" class="red"></div><small>파울</small><div id="fa" class="yel"></div></div>
+<div id="board"><div class="side"><input id="tn0" maxlength="12" placeholder="A팀 (팀명 입력)" aria-label="A팀 이름"><div id="sa" class="red"></div><small>파울</small><div id="fa" class="yel"></div><small id="ba" class="bn"></small></div>
 <div class="mid"><b id="qn"></b><div id="qtab"></div><div class="bs"><button data-c="flip">⇄ 코트 교체</button></div></div>
-<div class="side"><input id="tn1" maxlength="12" placeholder="B팀 (팀명 입력)" aria-label="B팀 이름"><div id="sb" class="red"></div><small>파울</small><div id="fb" class="yel"></div></div></div>
+<div class="side"><input id="tn1" maxlength="12" placeholder="B팀 (팀명 입력)" aria-label="B팀 이름"><div id="sb" class="red"></div><small>파울</small><div id="fb" class="yel"></div><small id="bb" class="bn"></small></div></div>
 <div class="row" id="qs"></div>
+<details id="rot"><summary><b>로테이션 번호 · 제외</b></summary><div id="rotbody"></div></details>
 <div id="toast" role="status"></div>
+<div id="statview" hidden><div class="row"><b style="flex:1;font-size:18px">📊 누적 통계</b><select id="sortby" aria-label="정렬"><option value="pts">득점 합계순</option><option value="avg">경기당 득점순</option><option value="g">출전 경기순</option></select><button id="statcopy">복사</button><button id="statclose">닫기</button></div><div class="w" id="stbody"></div></div>
 <div id="court"><div id="t0"></div><div id="panel">
 <h3 id="sel"></h3>
 <div class="g" id="acts"></div>
@@ -142,10 +203,10 @@ function assign(t,n){const at=G.teams.findIndex(x=>x.includes(n));if(at>=0){cons
 const save=()=>{try{localStorage.setItem('sb',JSON.stringify(S))}catch(e){}};
 const key=(t,n)=>t+':'+n;
 function stat(g,t,n){const k=key(t,n),c={};A.forEach(a=>c[a[0]]=0);g.log.forEach(e=>{if(e.p===k)c[e.k]++});
- const qs=[...(g.q[k]||[])].sort(),T=qs.length*10,pct=(m,x)=>m+x?m/(m+x):'';
+ const qs=[...(g.q[k]||[])].sort(),T=qs.reduce((a,q)=>a+(q>4?5:10),0),pct=(m,x)=>m+x?m/(m+x):'';
  const pts=c['2m']*2+c['3m']*3+c.fm,eff=pts+c.or*1.3+c.dr+(c.as+c.st+c.bk)*1.3-(c['2x']+c['3x']+c.fx+c.to*1.3),avg=T?eff/T*10:'';
  const stars=avg===''?'':'⭐'.repeat(avg>=9?5:avg>=6?4:avg>=3?3:avg>=0?2:1);
- return[n,qs.join(', '),T,c['2m'],c['2m']+c['2x'],pct(c['2m'],c['2x']),c['3m'],c['3m']+c['3x'],pct(c['3m'],c['3x']),c.fm,c.fm+c.fx,pct(c.fm,c.fx),c.or,c.dr,c.or+c.dr,c.as,c.st,c.bk,c.to,c.pf,T?eff:'',avg,stars,pts]}
+ return[n,qs.map(q=>q>4?'OT'+(q-4):q).join(', '),T,c['2m'],c['2m']+c['2x'],pct(c['2m'],c['2x']),c['3m'],c['3m']+c['3x'],pct(c['3m'],c['3x']),c.fm,c.fm+c.fx,pct(c.fm,c.fx),c.or,c.dr,c.or+c.dr,c.as,c.st,c.bk,c.to,c.pf,T?eff:'',avg,stars,pts]}
 const total=t=>G.teams[t].reduce((s,n)=>s+stat(G,t,n)[23],0);
 const time=s=>s==null?'':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const onDay=(d,skip)=>S.games.filter(g=>g!==skip&&g.date.slice(0,10)==d.slice(0,10)).length;
@@ -156,15 +217,16 @@ function delGame(){const b=$('delg');if(armed!==G){armed=G;b.textContent='한 �
 const tn=t=>G.tn?.[t]||'ABC'[t]+'팀';
 const PR=[[0,1],[1,2],[2,0]],three=()=>!!G.mode&&G.mode!='2';
 const pair=()=>three()&&G.pairs?.[G.mode=='3q'?Q:0]||[0,1];
-function setPair(i){const p=PR[i];if(G.log.some(e=>(G.mode!='3q'||e.q==Q)&&!p.includes(+e.p[0])))return say('빠지는 팀의 기록이 있어 바꿀 수 없습니다');(G.pairs??={})[G.mode=='3q'?Q:0]=p;sel=null;draw()}
+function setPair(i){const p=PR[i];if(G.log.some(e=>(G.mode!='3q'||e.q==Q)&&!p.includes(+e.p[0])))return say('빠지는 팀의 기록이 있어 바꿀 수 없습니다');(G.pairs??={})[G.mode=='3q'?Q:0]=p;sel=null;autoFill(Q);draw()}
 function setMode(m){if(m=='2'){if(G.log.some(e=>e.p[0]=='2')){say('C팀 기록이 있어 2팀 경기로 바꿀 수 없습니다');return draw()}G.teams.length=2;G.pairs={}}else{if(!G.teams[2])G.teams[2]=[];if(m=='3m'&&G.mode=='3q'){if(G.log.length){say('기록이 있는 경기는 3파전 방식을 바꿀 수 없습니다');return draw()}G.pairs={}}}G.mode=m;sel=null;draw()}
-function draw(){G=S.games[S.i];
+function draw(){G=S.games[S.i];if(Q>4+(G.ot||0))Q=4;
  $('games').innerHTML=S.games.map((g,i)=>`<option value="${i}" ${i==S.i?'selected':''}>${esc(g.date.replace('T',' '))} · ${gameNo(i)}경기</option>`).join('');
- $('date').value=G.date;$('rcnt').textContent='('+S.members.length+'명)';
- $('members').innerHTML=S.members.map((n,i)=>`<span class="m">${esc(n)} <button data-mp="${i}" aria-label="포지션 바꾸기">${PL[pos(n)]||'포지션'}</button> ${G.teams.map((_,t)=>`<button data-m="${t},${i}" class="${G.teams[t].includes(n)?'on':''}">${'ABC'[t]}</button>`).join('')}<button data-x="${i}" aria-label="명단에서 삭제">✕</button></span>`).join('');
+ $('date').value=G.date;$('rcnt').textContent='('+S.members.length+'명)';renderRot();renderNotice();
+ $('members').innerHTML=S.members.map((n,i)=>`<span class="m ${editName===i?'ed':''}">${editName===i?`<input id="ren" class="nm" value="${esc(n)}" maxlength="20" aria-label="새 이름"><button data-rok="${i}">저장</button><button data-rcx="1">취소</button>`:`<button class="nmb" data-ren="${i}" aria-label="${esc(n)} 이름 수정">${esc(n)} <small>✎</small></button>`}<span class="pg">${['G','F','C'].map(k=>`<button data-mp="${i},${k}" class="${pos(n)==k?'on':''}">${PL[k]}</button>`).join('')}</span><span class="pg">${G.teams.map((_,t)=>`<button data-m="${t},${i}" class="${G.teams[t].includes(n)?'on':''}">${'ABC'[t]}</button>`).join('')}</span><button data-x="${i}" aria-label="명단에서 삭제">✕</button></span>`).join('');
  show();
- $('qs').innerHTML=[1,2,3,4].map(q=>`<button data-q="${q}" class="${q==Q?'on':''}">${q}쿼터</button>`).join('');
- const tm=G.teams.map((ns,t)=>`<h3>${esc(tn(t))} <button class="tc ${G.tc?.[t]||"wb"[t]||"w"}" data-tc="${t}" aria-label="팀 색 바꾸기">${(G.tc?.[t]||"wb"[t]||"w")=="b"?"블랙":"화이트"}</button> <small>✓ = ${Q}쿼터 출전</small></h3><div class="g">`+ns.map((n,i)=>[n,i]).sort((a,b)=>(G.q[key(t,b[0])]||[]).includes(Q)-(G.q[key(t,a[0])]||[]).includes(Q)||rk(a[0])-rk(b[0])).map(([n,i])=>{const in_=(G.q[key(t,n)]||[]).includes(Q);return`<span class="${in_?'in':''}"><button style="width:100%" data-p="${t},${i}" class="${sel===key(t,n)?'on':''}">${esc(n)}${pos(n)?' <small>'+PL[pos(n)]+'</small>':''}</button><button style="width:100%;padding:2px" data-in="${t},${i}">${in_?'✓ 출전':'벤치'}</button></span>`}).join('')+`</div><div class="row"><input id="in${t}" data-team="${t}" placeholder="${esc(tn(t))} 선수 이름" aria-label="${esc(tn(t))} 선수 이름" size="14"><select id="ps${t}" aria-label="포지션"><option value="">포지션</option><option value="G">가드</option><option value="F">포워드</option><option value="C">센터</option></select><button data-add="${t}">선수 추가</button></div>`);$('t0').innerHTML=tm[pair()[0]];$('t1').innerHTML=tm[pair()[1]]+'<div class="row"><button id="rm">선택한 선수 삭제</button></div>';
+ $('qs').innerHTML=qlist().map(q=>`<button data-q="${q}" class="${q==Q?'on':''}">${ql(q)}</button>`).join('')+((G.ot||0)<3?'<button data-ot="add">＋ 연장</button>':'')+((G.ot||0)>0&&Q==4+G.ot&&!G.log.some(e=>e.q==Q)?'<button data-ot="del">연장 삭제</button>':'');
+ ST={};G.log.forEach(e=>{const s=ST[e.p]||(ST[e.p]={pts:0,pf:0});if(e.k=='2m')s.pts+=2;else if(e.k=='3m')s.pts+=3;else if(e.k=='fm')s.pts+=1;else if(e.k=='pf')s.pf++});
+ const tm=G.teams.map((ns,t)=>`<h3>${esc(tn(t))} <button class="tc ${G.tc?.[t]||"wb"[t]||"w"}" data-tc="${t}" aria-label="팀 색 바꾸기">${(G.tc?.[t]||"wb"[t]||"w")=="b"?"블랙":"화이트"}</button> <small>✓ = ${ql(Q)} 출전</small></h3><div class="g">`+ns.map((n,i)=>[n,i]).filter(([n])=>!G.ex?.[key(t,n)]).sort((a,b)=>(G.q[key(t,b[0])]||[]).includes(Q)-(G.q[key(t,a[0])]||[]).includes(Q)||rk(a[0])-rk(b[0])).map(([n,i])=>{const in_=(G.q[key(t,n)]||[]).includes(Q);return`<span class="${in_?'in':''}"><button style="width:100%" data-p="${t},${i}" class="${sel===key(t,n)?'on':''}"><span class="pn"><i class="no">${num(t,n)}</i>${esc(n)}</span><small class="ps">${lbl(t,n)}</small></button><button style="width:100%;padding:2px" data-in="${t},${i}">${in_?'✓ 출전':'벤치'}</button></span>`}).join('')+`</div><div class="row"><input id="in${t}" data-team="${t}" placeholder="${esc(tn(t))} 선수 이름" aria-label="${esc(tn(t))} 선수 이름" size="14"><select id="ps${t}" aria-label="포지션"><option value="">포지션</option><option value="G">가드</option><option value="F">포워드</option><option value="C">센터</option></select><button data-add="${t}">선수 추가</button></div>`);$('t0').innerHTML=tm[pair()[0]];$('t1').innerHTML=tm[pair()[1]]+'<div class="row"><button id="rm">선택한 선수 삭제</button></div>';
  [0,1].forEach(t=>{const g=$('t'+t).querySelector('.g'),off=g.querySelectorAll(':scope>span:not(.in)');if(g.querySelectorAll(':scope>span.in').length>=5&&off.length){const x=document.createElement('details');x.innerHTML=`<summary>벤치 ${off.length}명 (교체할 때 열기)</summary><div class="g"></div>`;x.lastChild.append(...off);g.after(x)}});
  $('sel').textContent=sel?sel.slice(2)+' 선수 기록':'먼저 선수를 선택하세요';
  const btn=(a,label)=>`<button data-a="${a[0]}">${label} <small>${a[3]}</small></button>`;
@@ -182,10 +244,12 @@ function addPlayer(t){const n=$('in'+t).value.trim();if(!n)return say('선수 �
 function removePlayer(){if(!sel)return say('삭제할 선수를 먼저 선택하세요');if(G.log.some(e=>e.p===sel))return say('기록이 있는 선수는 기록을 먼저 삭제해 주세요');const t=+sel[0],n=sel.slice(2);G.teams[t]=G.teams[t].filter(x=>x!==n);delete G.q[sel];sel=null;draw()}
 document.body.onkeyup=e=>{const t=e.target.dataset.team;if(e.target.id=='member'&&e.key=='Enter')addMembers();if(t!=null&&e.key=='Enter')addPlayer(+t)};
 document.body.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,who=s=>{const[t,i]=s.split(',');return key(+t,G.teams[t][i])};
- if(d.q){Q=+d.q;draw()}else if(d.p){sel=who(d.p);draw()}
+ if(d.q){Q=+d.q;autoFill(Q);draw()}else if(d.p){sel=who(d.p);draw()}
+ else if(d.ot){otAct(d.ot)}else if(d.ren){editName=+d.ren;draw();const r=$('ren');if(r){r.focus();r.select()}}else if(d.rok){doRename(+d.rok)}else if(d.rcx){editName=-1;draw()}
+ else if(d.ro){moveP(d.ro)}else if(d.ex){togEx(d.ex)}else if(d.rf){refill(+d.rf)}else if(d.hint){S.hintOff=true;draw()}
  else if(d.in){const k=who(d.in),q=G.q[k]||(G.q[k]=[]),i=q.indexOf(Q);i<0?q.push(Q):q.splice(i,1);draw()}
  else if(d.tc){const t=+d.tc,c=G.tc?.[t]||'wb'[t]||'w',n=c=='b'?'w':'b';G.tc=[G.tc?.[0]||'w',G.tc?.[1]||'b',G.tc?.[2]||'w'];G.tc[t]=n;if(!three())G.tc[1-t]=n=='b'?'w':'b';draw()}else if(d.add)addPlayer(+d.add);
- else if(d.mp){const n=S.members[+d.mp],o=['','G','F','C'],nx=o[(o.indexOf(pos(n))+1)%4];if(nx)S.pos[n]=nx;else delete S.pos[n];draw()}else if(d.m){const[t,i]=d.m.split(',');assign(+t,S.members[i])}else if(d.x){S.members.splice(+d.x,1);draw()}else if(b.id=='addm')addMembers();
+ else if(d.mp){const[i,k]=d.mp.split(','),n=S.members[+i];if(pos(n)==k)delete S.pos[n];else S.pos[n]=k;draw()}else if(d.m){const[t,i]=d.m.split(',');assign(+t,S.members[i])}else if(d.x){S.members.splice(+d.x,1);draw()}else if(b.id=='addm')addMembers();
  else if(b.id=='rm')removePlayer();
  else if(d.a)add(d.a);else if(d.del){G.log.splice(+d.del,1);draw()}
  else if(b.id=='undo')undo();
@@ -210,7 +274,7 @@ function sheet(g){const rows=[],f=[];
    F('Z',`F${r}*2+I${r}*3+L${r}`,v[23])});
   const e=rows.length,r=e+1;rows.push([]);['E','Z'].forEach(c=>ns.length&&f.push([c+r,{t:'n',f:`SUM(${c}${s}:${c}${e})`,v:ns.reduce((a,n)=>a+stat(g,t,n)[c=='E'?2:23],0)}]))});
  LAST={rows,f};const ws=XLSX.utils.aoa_to_sheet(rows);f.forEach(([a,c])=>{if(!c.z)delete c.z;ws[a]=c});const rg=XLSX.utils.decode_range(ws['!ref']);f.forEach(([a])=>{const p=XLSX.utils.decode_cell(a);rg.e.r=Math.max(rg.e.r,p.r);rg.e.c=Math.max(rg.e.c,p.c)});ws['!ref']=XLSX.utils.encode_range(rg);ws['!cols']=[{wch:2},{wch:4},{wch:14},{wch:10}];return ws}
-async function excel(){const wb=XLSX.utils.book_new(),used=new Set();
+async function excel(){markB();const wb=XLSX.utils.book_new(),used=new Set();
  S.games.forEach((g,i)=>{prep(g,i);let n=g.name.replace(/[\\\/?*\[\]:]/g,'').slice(0,28)||'경기';if(used.has(n))n+='_'+i;used.add(n);XLSX.utils.book_append_sheet(wb,sheet(g),n)});
  const data=new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})]),filename='스코어보드_기록.xlsx';
  try{if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}}catch(e){$('sel').textContent='⚠ 저장하지 못했습니다. 다시 시도해 주세요.'}}
@@ -218,10 +282,10 @@ const SEG=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgedc','abc','abcdefg'
 const PT={a:'3,2 5,0 15,0 17,2 15,4 5,4',g:'3,18 5,16 15,16 17,18 15,20 5,20',d:'3,34 5,32 15,32 17,34 15,36 5,36',f:'2,3 4,5 4,15 2,17 0,15 0,5',b:'18,3 20,5 20,15 18,17 16,15 16,5',e:'2,19 4,21 4,31 2,33 0,31 0,21',c:'18,19 20,21 20,31 18,33 16,31 16,21'};
 const seg=t=>{let x=0,o='';for(const ch of t){if(ch==':'){o+=`<circle cx="${x+3}" cy="12" r="2.5"/><circle cx="${x+3}" cy="24" r="2.5"/>`;x+=10}else{o+=`<g transform="translate(${x})">`+[...SEG[ch]].map(k=>`<polygon points="${PT[k]}"/>`).join('')+'</g>';x+=24}}return`<svg viewBox="0 0 ${x-4} 36" role="img" aria-label="${t}">${o}</svg>`};
 function paint(){const set=(id,t)=>{const e=$(id);if(e.dataset.v!==t){e.dataset.v=t;e.innerHTML=seg(t)}};
- ['a','b'].forEach((x,i)=>{const t=pair()[i];set('s'+x,String(total(t)).padStart(2,'0'));set('f'+x,String(G.log.filter(e=>e.k=='pf'&&e.q==Q&&e.p.startsWith(t+':')).length))});
+ ['a','b'].forEach((x,i)=>{const t=pair()[i];set('s'+x,String(total(t)).padStart(2,'0'));const nf=G.log.filter(e=>e.k=='pf'&&(Q>=4?e.q>=4:e.q==Q)&&e.p.startsWith(t+':')).length;set('f'+x,String(nf));$('f'+x).className=nf>=5?'red':'yel';const bl=$('b'+x);bl.textContent=nf>=5?'상대 자유투':nf==4?'다음 파울부터 자유투':'';bl.className=nf>=5?'bn b5':'bn b4'});
  $('qn').textContent='쿼터별 점수';
  const ts=three()?[0,1,2]:[0,1],pt=(t,q)=>G.log.filter(e=>e.q==q&&e.p[0]==t).reduce((a,e)=>a+({'2m':2,'3m':3,fm:1}[e.k]||0),0),inP=(t,q)=>!three()||(G.pairs?.[G.mode=='3q'?q:0]||[0,1]).includes(t);
- $('qtab').innerHTML='<table><tr><th></th>'+[1,2,3,4].map(q=>`<th class="${q==Q?'cur':''}">${q}Q</th>`).join('')+'<th>합계</th></tr>'+ts.map(t=>`<tr><th>${esc(tn(t))}</th>${[1,2,3,4].map(q=>`<td class="${q==Q?'cur':''}">${inP(t,q)?pt(t,q):'-'}</td>`).join('')}<td><b>${total(t)}</b></td></tr>`).join('')+'</table>'}
+ $('qtab').innerHTML='<table><tr><th></th>'+qlist().map(q=>`<th class="${q==Q?'cur':''}">${qshort(q)}</th>`).join('')+'<th>합계</th></tr>'+ts.map(t=>`<tr><th>${esc(tn(t))}</th>${qlist().map(q=>`<td class="${q==Q?'cur':''}">${inP(t,q)?pt(t,q):'-'}</td>`).join('')}<td><b>${total(t)}</b></td></tr>`).join('')+'</table>'}
 function show(){const P=pair();if(sel&&!P.includes(+sel[0]))sel=null;
  [0,1].forEach(t=>{const e=$('tn'+t);if(document.activeElement!==e)e.value=G.tn?.[P[t]]||'';e.placeholder='ABC'[P[t]]+'팀 (팀명 입력)'});
  $('mode').value=G.mode||'2';
@@ -229,26 +293,91 @@ function show(){const P=pair();if(sel&&!P.includes(+sel[0]))sel=null;
 $('board').addEventListener('click',e=>{if(e.target.closest('[data-c]')){G.flip=!G.flip;draw()}});
 [0,1].forEach(t=>$('tn'+t).onchange=e=>{(G.tn??=['','',''])[pair()[t]]=e.target.value.trim();draw()});
 $('mode').onchange=e=>setMode(e.target.value);
-$('gm').onclick=()=>{const on=document.body.classList.toggle('game');$('gm').textContent=on?'설정으로 돌아가기':'경기 시작';scrollTo(0,0)};
+$('gm').onclick=()=>{const on=document.body.classList.toggle('game');$('gm').textContent=on?'설정으로 돌아가기':'경기 시작';if(on){autoFill(Q);draw()}wake(on);scrollTo(0,0)};
 const prep=(g,i)=>{g.name=g.date.slice(5,10).replace('-','')+'_'+gameNo(i);g.title=`${gameNo(i)}경기 ${g.teams.map((_,t)=>g.tn?.[t]||'ABC'[t]).join(' vs ')} · ${g.date.replace('T',' ')}`};
 let LAST;
 function tsv(g,i){prep(g,i);sheet(g);const M=LAST.rows.map(r=>Array.from(r,v=>v==null?'':String(v)));
  LAST.f.forEach(([a,c])=>{const p=XLSX.utils.decode_cell(a);while(M.length<=p.r)M.push([]);while(M[p.r].length<=p.c)M[p.r].push('');M[p.r][p.c]='='+c.f});
  const q=v=>/["\t\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
  return M.map(r=>Array.from(r,v=>q(v??'')).join('\t')).join('\n')}
-async function copyResult(){const text=tsv(G,S.i);
+async function copyResult(){markB();const text=tsv(G,S.i);
  try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
  $('menu').hidden=true;$('more').setAttribute('aria-expanded','false');toast('복사했습니다. 스프레드시트의 A1 셀에 붙여넣으세요')}
 $('more').onclick=()=>{const m=$('menu');m.hidden=!m.hidden;$('more').setAttribute('aria-expanded',String(!m.hidden))};
 $('cp').onclick=copyResult;
 $('date').onchange=e=>{if(!three()&&onDay(e.target.value,G)>=2){warn();return draw()}G.date=e.target.value;draw()};
 $('roster').open=!S.members.length;
+let ST={};
+const act=t=>G.teams[t].filter(n=>!G.ex?.[key(t,n)]),num=(t,n)=>act(t).indexOf(n)+1,hasQ=(t,n,q)=>(G.q[key(t,n)]||[]).includes(q);
+const lbl=(t,n)=>{const s=ST[key(t,n)]||{pts:0,pf:0},a=[];if(pos(n))a.push(PL[pos(n)]);if(s.pts)a.push(s.pts+'점');if(s.pf)a.push(`<span class="${s.pf>=5?'f5':s.pf==4?'f4':''}">파울${s.pf}</span>`);return a.join(' · ')};
+function fill(t,q){const L=act(t);if(!L.length)return;G.ptr??=[0,0,0];G.pp??={};G.pp[t+':'+q]=G.ptr[t];
+ const have=L.filter(n=>hasQ(t,n,q)),need=Math.min(5,L.length)-have.length,out=n=>G.log.filter(e=>e.p===key(t,n)&&e.k=='pf').length>=5,
+ order=Array.from({length:L.length},(_,s)=>(G.ptr[t]+s)%L.length),pick=[];
+ [true,false].forEach(strict=>order.forEach(ix=>{const n=L[ix];if(pick.length<need&&!have.includes(n)&&!pick.some(p=>p[1]===n)&&(!strict||!out(n)))pick.push([ix,n])}));
+ pick.forEach(([ix,n])=>{const k=key(t,n),a=G.q[k]||(G.q[k]=[]);if(!a.includes(q))a.push(q)});
+ if(pick.length){const last=Math.max(...pick.map(([ix])=>(ix-G.ptr[t]+L.length)%L.length));G.ptr[t]=(G.ptr[t]+last+1)%L.length}}
+const emptyQ=(t,q)=>!G.teams[t].some(n=>hasQ(t,n,q));
+function autoFill(q){pair().forEach(t=>{if(emptyQ(t,q))fill(t,q)})}
+function refill(t){G.teams[t].forEach(n=>{const k=key(t,n);if(G.q[k]&&!G.log.some(e=>e.p===k&&e.q===Q))G.q[k]=G.q[k].filter(x=>x!==Q)});
+ if(G.pp?.[t+':'+Q]!=null)G.ptr[t]=G.pp[t+':'+Q];fill(t,Q);draw();toast(tn(t)+' '+ql(Q)+' 출전 선수를 다시 채웠습니다')}
+function moveP(v){const[t,i,dir]=v.split(',').map(Number),ns=G.teams[t];let j=i+dir;while(j>=0&&j<ns.length&&G.ex?.[key(t,ns[j])])j+=dir;if(j<0||j>=ns.length)return;[ns[i],ns[j]]=[ns[j],ns[i]];draw()}
+function togEx(v){const[t,i]=v.split(',').map(Number),n=G.teams[t][i],k=key(t,n);G.ex??={};
+ if(G.ex[k])delete G.ex[k];else{G.ex[k]=true;if(sel===k)sel=null;if(G.q[k]&&!G.log.some(e=>e.p===k&&e.q===Q))G.q[k]=G.q[k].filter(x=>x!==Q)}draw()}
+function renderRot(){$('rotbody').innerHTML=pair().map(t=>{const ns=G.teams[t],L=act(t),ex=ns.filter(n=>G.ex?.[key(t,n)]);
+ return `<div class="rt"><div class="row"><b>${esc(tn(t))}</b><small>${L.length}명</small><button data-rf="${t}">${ql(Q)} 출전 다시 채우기</button></div>`+
+ L.map((n,j)=>`<div class="rr"><select class="nsel" data-rn="${t},${ns.indexOf(n)}" aria-label="${esc(n)} 번호">${L.map((_,k)=>`<option value="${k+1}" ${k==j?'selected':''}>${k+1}번</option>`).join('')}</select><span class="nm">${esc(n)}${pos(n)?' <small>'+PL[pos(n)]+'</small>':''}</span><button data-ex="${t},${ns.indexOf(n)}">제외</button></div>`).join('')+
+ (ex.length?'<small>제외된 선수</small>'+ex.map(n=>`<div class="rr dim"><span class="nm">${esc(n)}</span><button data-ex="${t},${ns.indexOf(n)}">복귀</button></div>`).join(''):'')+'</div>'}).join('')+'<small>선수마다 번호를 골라 주세요. (5파울 선수는 인원이 모자랄 때만 자동 출전에 포함됩니다.) 이미 쓰고 있는 번호를 고르면 그 선수와 번호가 서로 바뀝니다. 번호 순서대로 쿼터마다 5명씩 이어서 자동 선택되고, 제외한 선수는 순서에서 빠지며 기록은 그대로 남습니다.</small>'}
+function renderNotice(){const unsaved=S.games.some(g=>g.log.length)&&(!S.lastBackup||Date.now()-S.lastBackup>864e5),std=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+ $('notice').innerHTML=(unsaved?'<div>⚠ 24시간 안에 백업하거나 복사한 적이 없습니다. <b>더보기</b>에서 <b>결과 복사</b> 또는 <b>백업 저장</b>을 해 두세요.</div>':'')+(!std&&!S.hintOff?'<div>💡 Safari 공유 버튼 → <b>홈 화면에 추가</b>로 앱처럼 설치하면 기록이 더 안전하게 보관됩니다. <button data-hint="off">닫기</button></div>':'')}
+let wl=null;async function wake(on){try{if(on&&'wakeLock'in navigator){wl=await navigator.wakeLock.request('screen')}else if(wl){await wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.body.classList.contains('game'))wake(true)});
+try{navigator.storage?.persist?.()}catch(e){}
+const markB=()=>{S.lastBackup=Date.now();save();renderNotice()};
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+ $('menu').hidden=true;$('more').setAttribute('aria-expanded','false');toast(msg)}
+const inPq=(t,q)=>!three()||(G.pairs?.[G.mode=='3q'?q:0]||[0,1]).includes(t),qpt=(t,q)=>G.log.filter(e=>e.q==q&&e.p[0]==t).reduce((a,e)=>a+({'2m':2,'3m':3,fm:1}[e.k]||0),0);
+function summary(){const g=G,ts=three()?[0,1,2]:[0,1],L=[`🏀 ${g.date.replace('T',' ')} ${gameNo(S.i)}경기`];
+ L.push(three()?ts.map(t=>tn(t)+' '+total(t)).join(' · '):`${tn(0)} ${total(0)} : ${total(1)} ${tn(1)}`);
+ const mq=Math.max(0,...g.log.map(e=>e.q));for(let q=1;q<=mq;q++){if(!g.log.some(e=>e.q==q))continue;const p=ts.filter(t=>inPq(t,q));L.push(`${qshort(q)} ${p.map(t=>tn(t)+' '+qpt(t,q)).join(' : ')}`)}
+ const P={};g.log.forEach(e=>{const r=P[e.p]||(P[e.p]={n:e.p.slice(2),pts:0,reb:0,as:0});if(e.k=='2m')r.pts+=2;else if(e.k=='3m')r.pts+=3;else if(e.k=='fm')r.pts++;else if(e.k=='or'||e.k=='dr')r.reb++;else if(e.k=='as')r.as++});
+ const top=(f,u,n)=>Object.values(P).filter(r=>r[f]>0).sort((a,b)=>b[f]-a[f]).slice(0,n).map(r=>`${r.n} ${r[f]}${u}`).join(' · ');
+ const a=top('pts','점',3);if(a)L.push('득점 '+a);if(has('or')){const b=top('reb','',1),c=top('as','',1);if(b)L.push('리바운드 '+b);if(c)L.push('어시스트 '+c)}return L.join('\n')}
+const has=k=>A.some(a=>a[0]==k),cc=(r,k)=>r.c[k]||0;
+function agg(){const M={};S.games.forEach(g=>{const seen={};g.log.forEach(e=>{const n=e.p.slice(2),r=M[n]||(M[n]={n,g:0,q:0,c:{}});r.c[e.k]=(r.c[e.k]||0)+1;seen[n]=1});
+ Object.keys(g.q||{}).forEach(k=>{const n=k.slice(2),qs=g.q[k]||[];if(qs.length){const r=M[n]||(M[n]={n,g:0,q:0,c:{}});r.q+=qs.length;seen[n]=1}});Object.keys(seen).forEach(n=>M[n].g++)});
+ return Object.values(M).map(r=>{r.pts=cc(r,'2m')*2+cc(r,'3m')*3+cc(r,'fm');r.avg=r.g?r.pts/r.g:0;return r})}
+const shoot=(m,x)=>({v:r=>{const a=cc(r,m),b=a+cc(r,x);return b?`${a}/${b} (${Math.round(a/b*100)}%)`:'-'},ch:null,cv:r=>[cc(r,m),cc(r,m)+cc(r,x)]});
+function cols(){const L=[{h:'이름',v:r=>r.n},{h:'경기',v:r=>r.g},{h:'쿼터',v:r=>r.q},{h:'득점',v:r=>r.pts},{h:'경기당 득점',v:r=>r.avg.toFixed(1)}];
+ [['2점','2m','2x'],['3점','3m','3x'],['자유투','fm','fx']].forEach(([h,m,x])=>{const s=shoot(m,x);L.push({h,v:s.v,ch:[h+' 성공',h+' 시도'],cv:s.cv})});
+ if(has('or'))L.push({h:'리바운드',v:r=>cc(r,'or')+cc(r,'dr')},{h:'어시스트',v:r=>cc(r,'as')},{h:'스틸',v:r=>cc(r,'st')},{h:'블록',v:r=>cc(r,'bk')},{h:'턴오버',v:r=>cc(r,'to')});
+ L.push({h:'파울',v:r=>cc(r,'pf')});return L}
+function statRows(){const by=$('sortby').value,f={pts:r=>r.pts,avg:r=>r.avg,g:r=>r.g}[by];return agg().sort((a,b)=>f(b)-f(a)||a.n.localeCompare(b.n))}
+function drawStats(){const C=cols(),R=statRows();$('stbody').innerHTML=R.length?`<table><tr><th>#</th>${C.map(c=>`<th>${c.h}</th>`).join('')}</tr>`+R.map((r,i)=>`<tr><td>${i+1}</td>${C.map(c=>`<td>${esc(c.v(r))}</td>`).join('')}</tr>`).join('')+'</table>':'<p>아직 기록이 없습니다.</p>'}
+function copyStats(){const C=cols(),R=statRows(),H=['순위',...C.flatMap(c=>c.ch||[c.h])],rows=R.map((r,i)=>[i+1,...C.flatMap(c=>c.cv?c.cv(r):[c.v(r)])]);
+ copyText([H,...rows].map(r=>r.join('\t')).join('\n'),'누적 통계를 복사했습니다. 스프레드시트의 A1 셀에 붙여넣으세요')}
+$('stat').onclick=()=>{$('menu').hidden=true;$('statview').hidden=false;drawStats()};
+$('statclose').onclick=()=>{$('statview').hidden=true};$('sortby').onchange=drawStats;$('statcopy').onclick=copyStats;
+$('sum').onclick=()=>{markB();copyText(summary(),'결과 요약을 복사했습니다. 단톡방에 붙여넣으세요')};
+$('rotbody').onchange=e=>{const el=e.target.closest('select[data-rn]');if(!el)return;const[t,i]=el.dataset.rn.split(',').map(Number),ns=G.teams[t],L=act(t),other=L[+el.value-1],me=ns[i];if(!other||other===me){draw();return}const j=ns.indexOf(other);[ns[i],ns[j]]=[ns[j],ns[i]];draw();toast(me+' → '+el.value+'번')};
+const ql=q=>q<=4?q+'쿼터':'연장'+(q-4),qshort=q=>q<=4?q+'Q':'OT'+(q-4),qlist=()=>Array.from({length:4+(G.ot||0)},(_,i)=>i+1);
+function otAct(a){if(a==='add'){G.ot=Math.min(3,(G.ot||0)+1);Q=4+G.ot;autoFill(Q);draw()}
+ else if(a==='del'&&G.ot>0&&Q==4+G.ot&&!G.log.some(e=>e.q==Q)){Object.keys(G.q).forEach(k=>G.q[k]=G.q[k].filter(x=>x!==Q));G.ot--;Q=4+G.ot;draw()}}
+let editName=-1;
+function doRename(i){const old=S.members[i],nw=($('ren')?.value||'').trim();
+ if(!nw){toast('⚠ 이름을 입력하세요');return}
+ if(nw===old){editName=-1;draw();return}
+ if(S.members.includes(nw)){toast('⚠ 이미 있는 이름입니다');return}
+ S.members[i]=nw;if(S.pos[old]){S.pos[nw]=S.pos[old];delete S.pos[old]}
+ const mv=o=>{const r={};Object.keys(o||{}).forEach(k=>{r[k.slice(2)===old?k.slice(0,2)+nw:k]=o[k]});return r};
+ S.games.forEach(g=>{g.teams=g.teams.map(ns=>ns.map(n=>n===old?nw:n));g.q=mv(g.q);if(g.ex)g.ex=mv(g.ex);g.log.forEach(e=>{if(e.p.slice(2)===old)e.p=e.p.slice(0,2)+nw})});
+ if(sel&&sel.slice(2)===old)sel=sel.slice(0,2)+nw;editName=-1;draw();toast(old+' → '+nw+' (모든 경기에 반영)')}
+$('members').onkeydown=e=>{if(e.target.id==='ren'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();doRename(editName)}};
 let all=false,timer;
 const toast=m=>{clearTimeout(timer);$('toast').textContent=m;timer=setTimeout(()=>$('toast').textContent='',1500)};
-async function backup(){const data=new Blob([JSON.stringify({app:'스코어보드',members:S.members,pos:S.pos,games:S.games})],{type:'application/json'}),filename='스코어보드_백업_'+now().slice(0,10)+'.json';
+async function backup(){markB();const data=new Blob([JSON.stringify({app:'스코어보드',members:S.members,pos:S.pos,games:S.games})],{type:'application/json'}),filename='스코어보드_백업_'+now().slice(0,10)+'.json';
  try{if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}}catch(e){toast('백업을 저장하지 못했습니다')}}
 async function restore(file){try{const d=JSON.parse(await file.text());
- const ok=d.app==='스코어보드'&&d.members.every(n=>typeof n=='string')&&d.games.every(g=>typeof g.date=='string'&&typeof g.place=='string'&&[2,3].includes(g.teams.length)&&Object.values(g.pairs||{}).every(p=>Array.isArray(p)&&p.length==2&&p.every(i=>i>=0&&i<g.teams.length&&Number.isInteger(i)))&&g.teams.flat().every(n=>typeof n=='string')&&Object.values(g.q).every(Array.isArray)&&g.log.every(e=>typeof e.p=='string'&&[1,2,3,4].includes(e.q)&&A.some(a=>a[0]==e.k)));
+ const ok=d.app==='스코어보드'&&d.members.every(n=>typeof n=='string')&&d.games.every(g=>typeof g.date=='string'&&typeof g.place=='string'&&[2,3].includes(g.teams.length)&&Object.values(g.pairs||{}).every(p=>Array.isArray(p)&&p.length==2&&p.every(i=>i>=0&&i<g.teams.length&&Number.isInteger(i)))&&g.teams.flat().every(n=>typeof n=='string')&&Object.values(g.q).every(Array.isArray)&&g.log.every(e=>typeof e.p=='string'&&(e.q>=1&&e.q<=7)&&A.some(a=>a[0]==e.k)));
  if(!ok)throw 0;
  const add=d.games.filter(g=>!S.games.some(x=>x.date===g.date&&x.log.length>=g.log.length));
  add.forEach(g=>{const i=S.games.findIndex(x=>x.date===g.date);i<0?S.games.push(g):S.games[i]=g});
